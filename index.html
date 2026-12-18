@@ -1,0 +1,340 @@
+<!-- ============================================================
+  VEYORA.ESCAPE - Landing Page WordPress (VERSI 2: ada gambar + semua tombol jalan)
+  Tempel SEMUA kode ke blok "Custom HTML", lalu Publish dan buka halamannya.
+  (Tombol tidak jalan di kotak editor, hanya di halaman yang sudah dipublish / Preview.)
+============================================================ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html{scroll-behavior:smooth}
+.veyora{
+  --navy:#0b2545; --sky:#1a8fe3; --sky-soft:#e8f3fd; --sand:#fff6ea; --accent:#ff7a3d; --ink:#14202e; --muted:#5d6b7a; --line:#dde5ee;
+  --grad:linear-gradient(135deg,#0b2545 0%,#1a8fe3 100%);
+  /* FOTO: kalau ada yang tidak muncul, ganti link di dalam url('...') dengan link foto dari Media WordPress */
+  --img-tokyo:url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=70');
+  --img-labuan:url('https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=1200&q=70');
+  --img-paris:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=70');
+  --img-fuji:url('https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1200&q=70');
+  --cur:var(--img-tokyo);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:var(--ink); background:#fff;
+  width:100vw; margin-left:calc(50% - 50vw); line-height:1.6; overflow:hidden;
+}
+.veyora *{box-sizing:border-box;margin:0;padding:0}
+.veyora a{text-decoration:none;color:inherit;cursor:pointer}
+.veyora button{font-family:inherit}
+.vy-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.vy-sec{scroll-margin-top:80px}
+/* NAVBAR */
+.vy-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.vy-nav .vy-wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.vy-logo{font-weight:800;font-size:20px;color:var(--navy);letter-spacing:.5px}
+.vy-logo span{color:var(--sky)}
+.vy-menu{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--muted)}
+.vy-menu a:hover{color:var(--sky)}
+.vy-auth{display:flex;gap:14px;align-items:center;font-size:14px;font-weight:600}
+.vy-auth>a:last-child:hover{color:var(--accent)}
+.vy-btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s;cursor:pointer;border:0;text-align:center}
+.vy-btn-line{border:1.5px solid var(--navy);color:var(--navy)!important;background:transparent}
+.vy-btn-line:hover{background:var(--navy);color:#fff!important}
+.vy-btn-main{background:var(--accent);color:#fff!important}
+.vy-btn-main:hover{background:#e8651f}
+/* HERO */
+.vy-hero{background:linear-gradient(rgba(11,37,69,.82),rgba(11,37,69,.72)),var(--cur),var(--grad);background-size:cover;background-position:center;color:#fff;padding:80px 0 96px}
+.vy-hero .vy-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.vy-kicker{font-size:14px;font-weight:600;color:#bfe0fb;margin-bottom:14px}
+.vy-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:800;margin-bottom:18px}
+.vy-hero p.sub{font-size:18px;color:#d6e9fa;max-width:460px;margin-bottom:28px}
+.vy-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:14px}
+.vy-pills{display:flex;flex-wrap:wrap;gap:10px}
+.vy-pill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.vy-pill:hover,.vy-pill.active{background:#fff;color:var(--navy)}
+/* TIKET */
+.vy-ticket{background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(5,20,45,.35);overflow:hidden}
+.vy-t-img{height:150px;background:var(--cur),var(--grad);background-size:cover;background-position:center;transition:.3s}
+.vy-t-top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:var(--navy);color:#fff}
+.vy-t-top b{letter-spacing:1px;font-size:15px}
+.vy-t-top span{font-weight:700;color:#9fd0f7}
+.vy-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:24px 26px 16px}
+.vy-code{font-size:38px;font-weight:800;color:var(--navy);line-height:1}
+.vy-city{font-size:13px;color:var(--muted)}
+.vy-mid{text-align:center;font-size:12px;color:var(--muted)}
+.vy-mid strong{display:block;font-size:14px;color:var(--ink)}
+.vy-right{text-align:right}
+.vy-info{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:6px 26px 22px;border-bottom:2px dashed var(--line)}
+.vy-info div{font-size:12px;color:var(--muted)}
+.vy-info b{display:block;font-size:15px;color:var(--ink)}
+.vy-t-desc{padding:18px 26px 6px}
+.vy-t-desc b{display:block;font-size:15px}
+.vy-t-desc small{color:var(--muted);font-size:13px}
+.vy-t-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 24px;gap:14px;flex-wrap:wrap}
+.vy-price small{display:block;font-size:12px;color:var(--muted)}
+.vy-price b{font-size:22px;color:var(--navy)}
+/* INSPIRASI */
+.vy-insp{padding:88px 0 40px}
+.vy-insp .vy-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.vy-label{font-size:13px;font-weight:700;color:var(--sky);margin-bottom:10px}
+.vy-insp h2{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--navy);margin-bottom:12px}
+.vy-insp p{color:var(--muted);font-size:17px;margin-bottom:22px}
+.vy-photo{height:360px;border-radius:24px;background:var(--img-fuji),var(--grad);background-size:cover;background-position:center}
+/* PAKET LIBURAN */
+.vy-paket{padding:40px 0 30px}
+.vy-paket h2{font-size:clamp(26px,3.5vw,36px);color:var(--navy);margin-bottom:6px}
+.vy-paket .vy-wrap>p{color:var(--muted);margin-bottom:26px}
+.vy-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vy-dest{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:.2s;cursor:pointer;text-align:left;padding:0}
+.vy-dest:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,37,69,.15)}
+.vy-dest .im{height:190px;background-size:cover;background-position:center}
+.vy-dest .tx{padding:16px 20px 20px}
+.vy-dest b{display:block;font-size:18px;color:var(--navy)}
+.vy-dest span{font-size:14px;color:var(--muted)}
+.vy-dest em{display:block;font-style:normal;font-weight:700;color:var(--accent);margin-top:8px}
+/* KARTU */
+.vy-cards{padding:30px 0 96px}
+.vy-cards .vy-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vy-card{border-radius:22px;padding:36px;background:var(--sky-soft)}
+.vy-card.alt{background:var(--sand)}
+.vy-card h3{font-size:24px;color:var(--navy);margin-bottom:8px}
+.vy-card p{color:var(--muted);margin-bottom:22px}
+/* FOOTER */
+.vy-foot{background:var(--navy);color:#b9cde2;padding:34px 0;font-size:14px;text-align:center}
+.vy-foot b{color:#fff}
+/* POPUP PESAN */
+.vy-modal{position:fixed;inset:0;background:rgba(5,20,45,.6);display:none;align-items:center;justify-content:center;z-index:999;padding:20px}
+.vy-modal.open{display:flex}
+.vy-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:30px;position:relative;color:var(--ink)}
+.vy-box h3{color:var(--navy);margin-bottom:6px;font-size:22px}
+.vy-box p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.vy-box input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;margin-bottom:14px}
+.vy-box .vy-btn{width:100%}
+.vy-x{position:absolute;top:12px;right:16px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+.vy-ok{display:none;color:#1b8a4b;font-weight:600;margin-top:12px;font-size:14px;text-align:center}
+.vy-check{list-style:none;margin-bottom:18px}
+.vy-check li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);font-size:14px;position:relative}
+.vy-check li:before{content:"✓";position:absolute;left:0;color:var(--sky);font-weight:800}
+.vy-bk{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14px}
+.vy-bk b{display:block;color:var(--navy);font-size:15px}
+.vy-bk span{color:var(--muted)}
+.vy-empty{color:var(--muted);font-size:14px;margin-bottom:16px}
+.vy-box{max-height:90vh;overflow:auto}
+@media(max-width:860px){
+  .vy-menu{display:none}
+  .vy-hero .vy-wrap,.vy-insp .vy-wrap,.vy-cards .vy-wrap,.vy-grid3{grid-template-columns:1fr}
+  .vy-hero{padding:56px 0 64px}
+}
+</style>
+
+<div class="veyora" id="vyRoot">
+
+  <!-- NAVBAR -->
+  <header class="vy-nav">
+    <div class="vy-wrap">
+      <a class="vy-logo" href="#tiket">VEYORA<span>.ESCAPE</span></a>
+      <nav class="vy-menu">
+        <a href="#tiket">Tiket pesawat</a>
+        <a href="#paket">Paket liburan</a>
+        <a href="#guides">Tour guides</a>
+        <a href="#tentang">Tentang kami</a>
+      </nav>
+      <div class="vy-auth">
+        <a class="vy-btn vy-btn-line" href="#booking" data-open="mBook">Booking saya ↗</a>
+        <a href="#keluar" data-open="mOut">Keluar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / TIKET PESAWAT -->
+  <section class="vy-hero vy-sec" id="tiket">
+    <div class="vy-wrap">
+      <div>
+        <div class="vy-kicker">Explore more, worry less</div>
+        <h1>Perjalanan berikutnya, dimulai di sini.</h1>
+        <p class="sub">Pilih destinasi impianmu. Biar kami yang mengurus perjalanannya.</p>
+        <div class="vy-badge">✦ Penerbangan pilihan</div>
+        <div class="vy-pills" id="vyPills">
+          <button type="button" class="vy-pill active" data-d="tokyo">Tokyo, Japan</button>
+          <button type="button" class="vy-pill" data-d="labuan">Labuan Bajo</button>
+          <button type="button" class="vy-pill" data-d="paris">Paris, France</button>
+        </div>
+      </div>
+      <div class="vy-ticket">
+        <div class="vy-t-img"></div>
+        <div class="vy-t-top"><b>VEYORA.ESCAPE</b><span id="tFlight">VY-702</span></div>
+        <div class="vy-route">
+          <div><div class="vy-code">CGK</div><div class="vy-city">Jakarta, Indonesia</div></div>
+          <div class="vy-mid"><strong id="tDur">7h 15m</strong>Penerbangan langsung</div>
+          <div class="vy-right"><div class="vy-code" id="tCode">TYO</div><div class="vy-city" id="tCity">Tokyo, Japan</div></div>
+        </div>
+        <div class="vy-info">
+          <div>Penumpang<b>TAMU</b></div>
+          <div>Tanggal<b id="tDate">18 NOV 2026</b></div>
+          <div>Boarding<b id="tBoard">06:45 AM</b></div>
+          <div>Gate<b id="tGate">B12</b></div>
+          <div>Kursi<b id="tSeat">08A</b></div>
+        </div>
+        <div class="vy-t-desc"><b id="tTitle">Mt. Fuji, Shibuya, Cherry Blossom Tour</b><small>Official travel flight &amp; open trip ticket</small></div>
+        <div class="vy-t-foot">
+          <div class="vy-price"><small>Harga / orang</small><b id="tPrice">Rp 14.500.000</b></div>
+          <button type="button" class="vy-btn vy-btn-main" id="vyBook">Pesan penerbangan ini →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSPIRASI -->
+  <section class="vy-insp">
+    <div class="vy-wrap">
+      <div>
+        <div class="vy-label">DESTINATION INSPIRATION</div>
+        <h2>Find your Tokyo moment.</h2>
+        <p>Mt. Fuji · Shibuya · Cherry blossom</p>
+        <button type="button" class="vy-btn vy-btn-main" id="vyTokyo">Lihat tiket Tokyo →</button>
+      </div>
+      <div class="vy-photo"></div>
+    </div>
+  </section>
+
+  <!-- PAKET LIBURAN -->
+  <section class="vy-paket vy-sec" id="paket">
+    <div class="vy-wrap">
+      <h2>Paket liburan</h2>
+      <p>Klik salah satu untuk melihat tiketnya.</p>
+      <div class="vy-grid3">
+        <button type="button" class="vy-dest" data-d="tokyo"><div class="im" style="background-image:var(--img-tokyo),var(--grad)"></div><div class="tx"><b>Tokyo, Japan</b><span>Mt. Fuji, Shibuya, Cherry Blossom</span><em>Rp 14.500.000</em></div></button>
+        <button type="button" class="vy-dest" data-d="labuan"><div class="im" style="background-image:var(--img-labuan),var(--grad)"></div><div class="tx"><b>Labuan Bajo</b><span>Pulau Komodo, Pink Beach</span><em>Rp 4.200.000</em></div></button>
+        <button type="button" class="vy-dest" data-d="paris"><div class="im" style="background-image:var(--img-paris),var(--grad)"></div><div class="tx"><b>Paris, France</b><span>Eiffel, Louvre, Seine Cruise</span><em>Rp 19.800.000</em></div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARTU -->
+  <section class="vy-cards vy-sec" id="guides">
+    <div class="vy-wrap">
+      <div class="vy-card">
+        <h3>Semua perjalanan, satu tempat.</h3>
+        <p>Lihat e-tiket dan detail pemesananmu.</p>
+        <a class="vy-btn vy-btn-main" href="#booking" data-open="mBook">Kelola booking ↗</a>
+      </div>
+      <div class="vy-card alt">
+        <h3>Pergi dengan lebih siap.</h3>
+        <p>Checklist dokumen, barang bawaan, dan tips praktis.</p>
+        <a class="vy-btn vy-btn-line" href="#panduan" data-open="mGuide">Buka travel guides ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="vy-foot vy-sec" id="tentang">© 2026 <b>VEYORA.ESCAPE</b> Flights, Holiday Packages &amp; Travel Services</footer>
+
+  <!-- POPUP PESAN -->
+  <div class="vy-modal" id="vyModal">
+    <div class="vy-box">
+      <button type="button" class="vy-x" id="vyClose">×</button>
+      <h3>Pesan penerbangan</h3>
+      <p id="mSum">CGK → TYO · 18 NOV 2026 · Rp 14.500.000</p>
+      <input type="text" id="mName" placeholder="Nama penumpang">
+      <button type="button" class="vy-btn vy-btn-main" id="mOk">Konfirmasi pesanan</button>
+      <div class="vy-ok" id="mDone">Pesanan diterima. Terima kasih!</div>
+    </div>
+  </div>
+
+  <!-- POPUP BOOKING SAYA -->
+  <div class="vy-modal" id="mBook">
+    <div class="vy-box">
+      <button type="button" class="vy-x" data-close="1">×</button>
+      <h3>Booking saya</h3>
+      <p>E-tiket dan detail pemesananmu.</p>
+      <div id="bkList"></div>
+      <button type="button" class="vy-btn vy-btn-line" data-close="1">Tutup</button>
+    </div>
+  </div>
+
+  <!-- POPUP TRAVEL GUIDES -->
+  <div class="vy-modal" id="mGuide">
+    <div class="vy-box">
+      <button type="button" class="vy-x" data-close="1">×</button>
+      <h3>Travel guides</h3>
+      <p>Checklist sebelum berangkat.</p>
+      <ul class="vy-check">
+        <li>Paspor aktif (minimal 6 bulan)</li>
+        <li>Visa atau izin masuk negara tujuan</li>
+        <li>E-tiket dan bukti booking hotel</li>
+        <li>Asuransi perjalanan</li>
+        <li>Obat pribadi dan power bank</li>
+        <li>Uang tunai dan kartu internasional</li>
+      </ul>
+      <button type="button" class="vy-btn vy-btn-main" data-close="1">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- POPUP KELUAR -->
+  <div class="vy-modal" id="mOut">
+    <div class="vy-box">
+      <button type="button" class="vy-x" data-close="1">×</button>
+      <h3>Kamu sudah keluar</h3>
+      <p>Sampai jumpa lagi di VEYORA.ESCAPE.</p>
+      <button type="button" class="vy-btn vy-btn-main" data-close="1">Masuk kembali</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('vyRoot');
+  var data={
+    tokyo:{flight:'VY-702',dur:'7h 15m',code:'TYO',city:'Tokyo, Japan',date:'18 NOV 2026',board:'06:45 AM',gate:'B12',seat:'08A',title:'Mt. Fuji, Shibuya, Cherry Blossom Tour',price:'Rp 14.500.000'},
+    labuan:{flight:'VY-315',dur:'2h 10m',code:'LBJ',city:'Labuan Bajo, Indonesia',date:'05 DES 2026',board:'08:20 AM',gate:'A04',seat:'12C',title:'Pulau Komodo, Pink Beach, Sailing Trip',price:'Rp 4.200.000'},
+    paris:{flight:'VY-880',dur:'15h 40m',code:'PAR',city:'Paris, France',date:'22 JAN 2027',board:'10:15 PM',gate:'C07',seat:'21A',title:'Eiffel, Louvre, Seine Cruise',price:'Rp 19.800.000'}
+  };
+  var ids={flight:'tFlight',dur:'tDur',code:'tCode',city:'tCity',date:'tDate',board:'tBoard',gate:'tGate',seat:'tSeat',title:'tTitle',price:'tPrice'};
+  var cur='tokyo';
+  function show(key){
+    cur=key; var d=data[key];
+    for(var k in ids){document.getElementById(ids[k]).textContent=d[k]}
+    root.style.setProperty('--cur','var(--img-'+key+')');
+    document.querySelectorAll('#vyPills .vy-pill').forEach(function(p){p.classList.toggle('active',p.getAttribute('data-d')===key)});
+  }
+  document.querySelectorAll('#vyPills .vy-pill').forEach(function(p){
+    p.addEventListener('click',function(){show(p.getAttribute('data-d'))});
+  });
+  document.querySelectorAll('.vy-dest').forEach(function(c){
+    c.addEventListener('click',function(){show(c.getAttribute('data-d'));document.getElementById('tiket').scrollIntoView({behavior:'smooth'})});
+  });
+  document.getElementById('vyTokyo').addEventListener('click',function(){show('tokyo');document.getElementById('tiket').scrollIntoView({behavior:'smooth'})});
+  var modal=document.getElementById('vyModal');
+  document.getElementById('vyBook').addEventListener('click',function(){
+    var d=data[cur];
+    document.getElementById('mSum').textContent='CGK → '+d.code+' · '+d.date+' · '+d.price;
+    document.getElementById('mDone').style.display='none';
+    modal.classList.add('open');
+  });
+  document.getElementById('vyClose').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open')}});
+  var bookings=[];
+  try{bookings=JSON.parse(localStorage.getItem('vyBookings')||'[]')}catch(e){bookings=[]}
+  function renderBook(){
+    var box=document.getElementById('bkList'); box.innerHTML='';
+    if(!bookings.length){var e=document.createElement('div');e.className='vy-empty';e.textContent='Belum ada booking. Pilih penerbangan lalu klik "Pesan penerbangan ini".';box.appendChild(e);return}
+    bookings.forEach(function(b){
+      var d=document.createElement('div');d.className='vy-bk';
+      var t=document.createElement('b');t.textContent='CGK → '+b.code+' · '+b.flight;
+      var l1=document.createElement('span');l1.textContent=b.title;
+      var l2=document.createElement('span');l2.textContent=' | '+b.date+' | '+b.price+' | Penumpang: '+b.name;
+      d.appendChild(t);d.appendChild(l1);d.appendChild(document.createElement('br'));d.appendChild(l2);box.appendChild(d);
+    });
+  }
+  function openM(id){renderBook();var m=document.getElementById(id);if(m){m.classList.add('open')}}
+  function closeAll(){document.querySelectorAll('.vy-modal').forEach(function(m){m.classList.remove('open')})}
+  document.querySelectorAll('[data-open]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();closeAll();openM(a.getAttribute('data-open'))});
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeAll)});
+  document.querySelectorAll('.vy-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m){closeAll()}})});
+  document.getElementById('mOk').addEventListener('click',function(){
+    var d=data[cur];
+    var n=document.getElementById('mName').value.replace(/^\s+|\s+$/g,'')||'TAMU';
+    bookings.push({flight:d.flight,code:d.code,title:d.title,date:d.date,price:d.price,name:n});
+    try{localStorage.setItem('vyBookings',JSON.stringify(bookings))}catch(e){}
+    document.getElementById('mDone').style.display='block';
+    setTimeout(function(){closeAll();document.getElementById('mName').value='';openM('mBook')},900);
+  });
+})();
+</script>
